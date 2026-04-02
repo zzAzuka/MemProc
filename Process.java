@@ -13,12 +13,14 @@ class Process {
 	private int pid;
 	private String name;
 	private State state;
+	private int priority;
 
-	Process(String processName) {
+	Process(String name, int priority) {
 		pidCounter += 1;
 		this.pid = pidCounter;
-		this.name = processName;
+		this.name = name;
 		this.state = State.NEW;
+		this.priority = priority;
 	}
 
 	public int getPID() {
@@ -33,11 +35,15 @@ class Process {
 		return this.state;
 	}
 
-	public void setName(String processName) {
-		this.name = processName;
+	public int getPriority() {
+		return this.priority;
 	}
 
-	public void setState(State processState) {
-		this.state = processState;
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setState(State state) {
+		this.state = state;
 	}
 }

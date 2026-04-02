@@ -4,8 +4,8 @@ class ProcessManager {
 
 	private ArrayList<Process> processList = new ArrayList<Process>();
 
-	public Process createProcess(String name) {
-		Process currProcess = new Process(name);
+	public Process createProcess(String name, int priority) {
+		Process currProcess = new Process(name, priority);
 		processList.add(currProcess);
 		System.out.println("Process: " + name + "Has been created!");
 		return currProcess;
@@ -18,5 +18,39 @@ class ProcessManager {
 			System.out.println("Process Name: " + p.getName());
 			System.out.println("Process State: " + p.getState());
 		}
+	}
+
+	public void schedule() {
+		ArrayList<Process> readyProcesses = new ArrayList<Process>();
+		for (Process p : processList) {
+			if (p.getState() == Process.State.READY) {
+				readyProcesses.add(p);
+			}
+		}
+
+		if (readyProcesses.size() == 0) {
+			System.out.println("No Ready Processes!");
+			return;
+		}
+
+		int lowestPriority = 999;
+		Process processToRun = null;
+
+		for (Process p : readyProcesses) {
+			if (p.getPriority() < lowestPriority) {
+				lowestPriority = p.getPriority();
+				processToRun = p;
+			} else if (p.getPriority() == lowestPriority) {
+				if (p.getPID() < processToRun.getPID()) {
+					lowestPriority = p.getPriority();
+					processToRun = p;
+				}
+			}
+		}
+		processToRun.setState(Process.State.RUNNING);
+
+		System.out.println("Process ID: " + processToRun.getPID());
+		System.out.println("Process Name: " + processToRun.getName());
+		System.out.println("Process State: " + processToRun.getState());
 	}
 }
