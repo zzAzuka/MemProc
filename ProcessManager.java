@@ -15,9 +15,10 @@ class ProcessManager {
 		int addressProc = memoryManager.allocate(currProcess);
 
 		if (addressProc != -1) {
+			currProcess.setState(Process.State.READY);
 			processList.add(currProcess);
 
-			System.out.println("Process: " + name + "Has been created!");
+			System.out.println("Process: " + name + " Has been created!");
 			return currProcess;
 		} else {
 			throw new RuntimeException("No memory left!");
@@ -25,7 +26,7 @@ class ProcessManager {
 	}
 
 	public void printProcessTable() {
-		System.out.println("Current Running Processes!");
+		System.out.println("\nCurrent Running Processes!");
 		for (Process p : processList) {
 			System.out.println("Process ID: " + p.getPID());
 			System.out.println("Process Name: " + p.getName());
@@ -38,6 +39,7 @@ class ProcessManager {
 		for (Process p : processList) {
 			if (p.getState() == Process.State.READY) {
 				readyProcesses.add(p);
+				//System.out.println("Process: " + p.getName() + " is Ready!");
 			}
 		}
 
@@ -62,8 +64,8 @@ class ProcessManager {
 		}
 		processToRun.setState(Process.State.RUNNING);
 
-		System.out.println("Process ID: " + processToRun.getPID());
-		System.out.println("Process Name: " + processToRun.getName());
-		System.out.println("Process State: " + processToRun.getState());
+		//System.out.println("Process ID: " + processToRun.getPID());
+		//System.out.println("Process Name: " + processToRun.getName());
+		//System.out.println("Process State: " + processToRun.getState());
 	}
 }
