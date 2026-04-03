@@ -2,13 +2,26 @@ import java.util.ArrayList;
 
 class ProcessManager {
 
+	MemoryManager memoryManager;
+
+	ProcessManager(MemoryManager memoryManager) {
+		this.memoryManager = memoryManager;
+	}
+
 	private ArrayList<Process> processList = new ArrayList<Process>();
 
 	public Process createProcess(String name, int priority) {
 		Process currProcess = new Process(name, priority);
-		processList.add(currProcess);
-		System.out.println("Process: " + name + "Has been created!");
-		return currProcess;
+		int addressProc = memoryManager.allocate(currProcess);
+
+		if (addressProc != -1) {
+			processList.add(currProcess);
+
+			System.out.println("Process: " + name + "Has been created!");
+			return currProcess;
+		} else {
+			throw new RuntimeException("No memory left!");
+		}
 	}
 
 	public void printProcessTable() {
