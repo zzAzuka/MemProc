@@ -52,6 +52,6 @@ class MemoryManager {
 				partition.currentPID = -1;
 			}
 		}
-		System.out.println("Deallocated Process: " + pid);
+		System.out.println("\nDeallocated Process: " + pid);
 	}
 }

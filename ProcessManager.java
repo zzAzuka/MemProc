@@ -10,8 +10,8 @@ class ProcessManager {
 
 	private ArrayList<Process> processList = new ArrayList<Process>();
 
-	public Process createProcess(String name, int priority) {
-		Process currProcess = new Process(name, priority);
+	public Process createProcess(String name, int priority, int burstTime) {
+		Process currProcess = new Process(name, priority, burstTime);
 		int addressProc = memoryManager.allocate(currProcess);
 
 		if (addressProc != -1) {
@@ -32,6 +32,7 @@ class ProcessManager {
 			System.out.println("Process Name: " + p.getName());
 			System.out.println("Process State: " + p.getState());
 		}
+		System.out.println("\n");
 	}
 
 	public void schedule() {
@@ -70,18 +71,16 @@ class ProcessManager {
 		//System.out.println("Process State: " + processToRun.getState());
 	}
 
-	public synchronized void runProcess(Process p){
+	public synchronized void runProcess(Process p) {
 		Runnable task = () -> {
-			int burstTime = 5;
+			int burstTime = p.getBurstTime();
 			for (int i = 0; i < burstTime; i++) {
 				try {
 					Thread.sleep(1000);
 				} catch (Exception e) {
 					System.out.println("Exception: " + e);
 				}
-				System.out.println(
-					"Process: " + p.getName() + " is running!"
-				);
+				System.out.println("Process: " + p.getName() + " is running!");
 			}
 			terminateProcess(p);
 		};
@@ -95,7 +94,5 @@ class ProcessManager {
 		processList.remove(p);
 		memoryManager.deallocate(p.getPID());
 		System.out.println("Process Terminated: " + p.getName());
-			}
-		}
 	}
 }

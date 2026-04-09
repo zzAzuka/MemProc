@@ -14,13 +14,15 @@ class Process {
 	private String name;
 	private State state;
 	private int priority;
+	private int burstTime;
 
-	Process(String name, int priority) {
+	Process(String name, int priority, int burstTime) {
 		pidCounter += 1;
 		this.pid = pidCounter;
 		this.name = name;
 		this.state = State.NEW;
 		this.priority = priority;
+		this.burstTime = burstTime;
 	}
 
 	public int getPID() {
@@ -37,6 +39,10 @@ class Process {
 
 	public int getPriority() {
 		return this.priority;
+	}
+
+	public int getBurstTime() {
+		return this.burstTime;
 	}
 
 	public void setName(String name) {
