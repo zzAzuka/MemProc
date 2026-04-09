@@ -1,6 +1,6 @@
 class OSSimulator {
 
-	public static void main(String args[]) {
+	public static void main(String args[]) throws InterruptedException {
 		MemoryManager memoryManager = new MemoryManager(256, 4);
 		ProcessManager processManager = new ProcessManager(memoryManager);
 

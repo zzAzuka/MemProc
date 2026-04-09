@@ -34,7 +34,7 @@ class MemoryManager {
 		}
 	}
 
-	public int allocate(Process p) {
+	public synchronized int allocate(Process p) {
 		for (Partition partition : partitions) {
 			if (partition.isFree && (partition.size >= partitionSizeMB)) {
 				partition.isFree = false;
@@ -45,7 +45,7 @@ class MemoryManager {
 		return -1;
 	}
 
-	public void deallocate(int pid) {
+	public synchronized void deallocate(int pid) {
 		for (Partition partition : partitions) {
 			if (partition.currentPID == pid) {
 				partition.isFree = true;
